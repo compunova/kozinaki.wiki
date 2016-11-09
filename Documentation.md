@@ -1,50 +1,26 @@
-----------------------------
-Installation & Configuration
-----------------------------
+# Installation & Configuration
 
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-1. Install the python modules.
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+## 1. Install the driver.
 
-For example::
+`$ pip install git+https://github.com/compunova/kozinaki.git#egg=kozinaki`
 
-  $ pip install git+https://github.com/compunova/kozinaki.git#egg=kozinaki
+##2. Configure AWS support in Kozinaki
 
+### AWS console configuration:
 
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-2. Enable the driver in Nova's configuration
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-In nova.conf::
-
-  compute_driver=kozinaki.driver.KozinakiDriver
-
-  [kozinaki]
-  prefix=os
-  bridge=br818
-  bridge_interface=eth0.818
-  network_name=test
-  proxy_url=False
-
-
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-3. Enable AWS support in Nova's configuration
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-In AWS console interface:
-
-1. Create new user `Services -> IAM -> USERS -> CREATE NEW USERs` and get his access and secret access key
+1. Create new user in `Services -> IAM -> USERS -> CREATE NEW USERs` and get his access and secret access key
 2. Add permissions to new user `Permissions -> Attach Policy`:
     * AdministratorAccess
     * AmazonEC2FullAccess
 
-In nova.conf::
+### nova.conf
 
-  [kozinaki_AWS]
-  aws_access_key_id=<access_key>
-  aws_secret_access_key=<secret_key>
-  region=us-west-2
-
+`
+[kozinaki_AWS]
+aws_access_key_id=<access_key>
+aws_secret_access_key=<secret_key>
+region=<ec2-region as per [Region](http://docs.aws.amazon.com/general/latest/gr/rande.html#ec2_region)>
+`
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 4. Enable Azure support in Nova's configuration

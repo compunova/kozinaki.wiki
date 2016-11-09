@@ -1,6 +1,6 @@
 # Installation & Configuration
 
-## Install the driver.
+## Installing the driver
 
 `$ pip install git+https://github.com/compunova/kozinaki.git#egg=kozinaki`
 

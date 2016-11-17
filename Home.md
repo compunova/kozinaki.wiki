@@ -1,5 +1,11 @@
 # Installation & Configuration
 
+Main steps:
+
+1. Install kozinaki driver via pip
+2. Change common settings in nova.conf
+3. Add specific settings to nova.conf for one or all cloud providers
+
 ## Installing the driver
 
 Install driver via pip:
@@ -40,9 +46,10 @@ compute_driver=kozinaki.driver.KozinakiDriver
 
 ```
 [kozinaki_AWS]
-aws_access_key_id=access_key
-aws_secret_access_key=secret_key
-region=ec2-region as per [Region](http://docs.aws.amazon.com/general/latest/gr/rande.html#ec2_region)
+aws_access_key_id=<access_key>
+aws_secret_access_key=<secret_key>
+# Set default ec2-region as per region in http://docs.aws.amazon.com/general/latest/gr/rande.html#ec2_region
+region=<region>
 ```
 
 ### Azure support

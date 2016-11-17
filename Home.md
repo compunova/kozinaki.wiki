@@ -2,25 +2,52 @@
 
 ## Installing the driver
 
-`$ pip install git+https://github.com/compunova/kozinaki.git#egg=kozinaki`
+Install driver via pip:
+```
+$ pip install git+https://github.com/compunova/kozinaki.git#egg=kozinaki
+```
 
-## Configure AWS support in Kozinaki
+## Configuration
 
-### AWS console configuration:
+### Common
+
+In /etc/nova/nova.conf:
+```
+# Add kozinaki section
+[kozinaki]
+prefix=os
+bridge=br818
+bridge_interface=eth0.818
+network_name=test
+proxy_url=False
+enabled_providers=AZURE
+
+# Changes in Default section
+[DEFAULT]
+compute_driver=kozinaki.driver.KozinakiDriver
+```
+
+### AWS support
+
+#### AWS console configuration:
 
 1. Create new user in Services -> IAM -> USERS -> CREATE NEW USERs and get his access (access_key) and secret access key (secret_key)
 2. Add permissions to new user Permissions -> Attach Policy:
     * AdministratorAccess
     * AmazonEC2FullAccess
 
-### nova.conf
+#### In nova.conf
 
+```
 [kozinaki_AWS]
 aws_access_key_id=access_key
 aws_secret_access_key=secret_key
 region=ec2-region as per [Region](http://docs.aws.amazon.com/general/latest/gr/rande.html#ec2_region)
+```
 
-## Configure Azure support in Kozinaki
+### Azure support
+
+#### Azure portal configuration
 
 1. Create new app in Azure portal `App reg`:
     * Name: OpenStackClient
@@ -43,25 +70,27 @@ region=ec2-region as per [Region](http://docs.aws.amazon.com/general/latest/gr/r
     * Left menu -> Settings
     * Select Upload in Management Certificates
 
-In nova.conf:
+#### In nova.conf
 
-  [kozinaki_AZURE]
-  subscription_id=<subscription_id>
-  key_file=<path_to_key_file>
+```
+[kozinaki_AZURE]
+subscription_id=<subscription_id>
+key_file=<path_to_key_file>
 
-  # Azure app conf
-  app_client_id=<app_client_id>
-  app_secret=<app_secret>
-  app_tenant=<app_tenant>
+# Azure app conf
+app_client_id=<app_client_id>
+app_secret=<app_secret>
+app_tenant=<app_tenant>
 
-  # New VM default params
-  username=userlogin
-  password=pa$$w0rd
-  resource_group_name=openstack-virtual-machines
-  storage_account_name=quietbird2295
-  location=westeurope
-  os_disk_name=openstack-sample-osdisk
-  vnet_name=openstack-sample-vnet
-  subnet_name=openstack-sample-subnet
-  ip_config_name=openstack-sample-ip-config
-  nic_name=openstack-sample-nic
+# New VM default params
+username=userlogin
+password=pa$$w0rd
+resource_group_name=openstack-virtual-machines
+storage_account_name=quietbird2295
+location=westeurope
+os_disk_name=openstack-sample-osdisk
+vnet_name=openstack-sample-vnet
+subnet_name=openstack-sample-subnet
+ip_config_name=openstack-sample-ip-config
+nic_name=openstack-sample-nic
+```

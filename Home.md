@@ -21,11 +21,6 @@ In /etc/nova/nova.conf:
 ```
 # Add kozinaki section
 [kozinaki]
-prefix=os
-bridge=br818
-bridge_interface=eth0.818
-network_name=test
-proxy_url=False
 enabled_providers=AZURE
 
 # Changes in Default section

@@ -10,7 +10,7 @@ Main steps:
 
 Install driver via pip:
 ```
-$ pip install git+https://github.com/compunova/kozinaki.git#egg=kozinaki
+$ pip install git+https://github.com/compunova/kozinaki.git
 ```
 
 ## Configuration

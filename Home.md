@@ -19,11 +19,6 @@ $ pip install git+https://github.com/compunova/kozinaki.git#egg=kozinaki
 
 In /etc/nova/nova.conf:
 ```
-# Add kozinaki section
-[kozinaki]
-enabled_providers=AZURE
-
-# Changes in Default section
 [DEFAULT]
 compute_driver=kozinaki.driver.KozinakiDriver
 ```

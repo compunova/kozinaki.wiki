@@ -46,6 +46,9 @@ region=<region>
 
 #### Azure portal configuration
 
+Complete steps can be followed here:
+https://docs.microsoft.com/en-us/azure/azure-resource-manager/resource-group-create-service-principal-portal
+
 1. Create new app in Azure portal `App reg`:
     * Name: OpenStackClient
     * Type: Web or API
